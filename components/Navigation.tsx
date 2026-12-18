@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { SITE } from "@/data/site";
+import { assetPath } from "@/lib/paths";
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -40,10 +41,15 @@ export function Navigation() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-10">
         <Link
           href="/"
-          className="font-serif text-lg tracking-[0.18em] text-forest"
+          className="inline-flex items-center"
           onClick={() => setOpen(false)}
         >
-          {SITE.name}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath(SITE.logoSrc)}
+            alt={SITE.logoAlt}
+            className="h-9 w-auto brightness-0 invert md:h-10"
+          />
         </Link>
 
         <ul className="hidden items-center gap-8 text-[11px] uppercase tracking-[0.22em] md:flex">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/data/site";
+import { assetPath } from "@/lib/paths";
 
 export function Footer() {
   return (

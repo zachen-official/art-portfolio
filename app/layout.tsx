@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: `%s · ${SITE.name}`,
   },
   description:
-    "Paintings, motion studies, and cinematic game design from a single studio.",
+    "Where traditional mediums meet digital creativity and games art — a studio for canvas and storytelling.",
 };
 
 export default function RootLayout({

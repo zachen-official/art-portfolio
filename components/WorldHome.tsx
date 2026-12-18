@@ -18,7 +18,7 @@ export function WorldHome() {
         featured={heroPiece}
         tagline="Independent artist / digital & traditional"
         title="An exploration of form, light, and imagination."
-        lede="Oil landscapes, motion studies, and cinematic game design — a single studio for canvas and play."
+        lede="Where traditional mediums meet digital creativity and games art — a studio for canvas and storytelling."
       />
 
       <section id="selected-work" className="bg-cream px-6 py-28 md:px-10">

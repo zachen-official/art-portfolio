@@ -22,7 +22,7 @@ export default function AboutPage() {
           <p className="text-[11px] uppercase tracking-[0.28em] text-forest/50">
             {SITE.name}
           </p>
-          <h1 className="mt-4 font-serif text-5xl leading-tight">The studio</h1>
+          <h1 className="mt-4 font-serif text-5xl leading-tight">About me</h1>
           <div className="mt-8 space-y-6 text-base leading-8 text-forest/75">
             <p>
               This practice sits between two temperatures. One is bubbly and

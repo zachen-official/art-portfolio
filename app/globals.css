@@ -2,18 +2,18 @@
 
 :root,
 .world-game {
-  --navy: #0b0b0d;
-  --mist: #14161a;
-  --paper: #0b0b0d;
+  --navy: #151c3b;
+  --mist: #1a2347;
+  --paper: #151c3b;
   --lilac: #9aa3b2;
   --gold: #c6a15b;
-  --cream: #14161a;
+  --cream: #151c3b;
   --clay: #7a1f24;
   --grove: #0d3a32;
   --sea: #1f8a72;
-  --iris: #1f8a72;
-  --deep: #071412;
-  --blush: #12352e;
+  --iris: #cbc1f5;
+  --deep: #0f1430;
+  --blush: #1e2749;
   --forest: #e8e2d6;
   --sky: var(--mist);
   --moss: var(--sea);
@@ -109,7 +109,7 @@ body {
 }
 
 .sky-wash {
-  background: linear-gradient(180deg, #050806 0%, #071412 42%, #0b0b0d 100%);
+  background: linear-gradient(180deg, #0f1430 0%, #131a38 42%, #151c3b 100%);
 }
 
 .world-studio .sky-wash {
@@ -117,7 +117,7 @@ body {
 }
 
 .moss-wash {
-  background: linear-gradient(180deg, #0b0b0d 0%, #12352e 55%, #071412 100%);
+  background: linear-gradient(180deg, #151c3b 0%, #1a2347 55%, #0f1430 100%);
 }
 
 .world-studio .moss-wash {

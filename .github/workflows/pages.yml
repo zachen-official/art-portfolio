@@ -24,7 +24,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # Next.js 16 may halt the first build for a security advisory; the second completes.
+      - run: npm run build; npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

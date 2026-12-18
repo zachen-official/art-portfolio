@@ -21,12 +21,19 @@ export function ArtworkPreview({
     return () => media.removeEventListener("change", update);
   }, []);
 
-  const aspect =
-    artwork.orientation === "portrait"
+  const isBoard =
+    artwork.category === "game" ||
+    Boolean(artwork.gallery?.length && artwork.orientation === "landscape");
+
+  const aspect = isBoard
+    ? "16 / 9"
+    : artwork.orientation === "portrait"
       ? "3 / 4"
       : artwork.orientation === "square"
         ? "1 / 1"
         : "8 / 5";
+
+  const imageFit = isBoard ? "contain" : "cover";
 
   if (artwork.video) {
     return (
@@ -53,7 +60,7 @@ export function ArtworkPreview({
         <img
           src={assetPath(artwork.image)}
           alt={artwork.title}
-          className={`h-full w-full object-cover ${reduceMotion ? "" : "digital-loop"}`}
+          className={`h-full w-full ${imageFit === "contain" ? "object-contain" : "object-cover"} ${reduceMotion || imageFit === "contain" ? "" : "digital-loop"}`}
         />
       </div>
     );

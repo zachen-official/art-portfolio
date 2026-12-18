@@ -182,7 +182,12 @@ body {
 
 .artwork-scroller {
   overscroll-behavior-y: contain;
-  scrollbar-gutter: stable;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.artwork-scroller::-webkit-scrollbar {
+  display: none;
 }
 
 .artwork-fade-scroller {

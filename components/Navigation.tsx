@@ -41,14 +41,17 @@ export function Navigation() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-10">
         <Link
           href="/"
-          className="inline-flex items-center"
+          className="inline-flex items-center gap-3"
           onClick={() => setOpen(false)}
         >
+          <span className="font-serif text-lg tracking-[0.18em] text-forest">
+            {SITE.navTitle}
+          </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={assetPath(SITE.logoSrc)}
             alt={SITE.logoAlt}
-            className="h-9 w-auto brightness-0 invert md:h-10"
+            className="h-7 w-auto brightness-0 invert md:h-8"
           />
         </Link>
 

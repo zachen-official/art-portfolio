@@ -1,5 +1,6 @@
 export const SITE = {
   name: "Studio Kayli",
+  navTitle: "Studio",
   logoSrc: "/brand/logo-nav.png",
   logoAlt: "Kayli studio mark",
   tagline: "INDEPENDENT ARTIST / DIGITAL & TRADITIONAL",

@@ -17,7 +17,7 @@ export function Footer() {
             className="h-10 w-auto brightness-0 invert"
           />
           <p className="mt-4 max-w-sm text-sm leading-7 opacity-70">
-            Inquiries for available works, commissions, and studio visits.
+            {SITE.location}. Inquiries for available work, commissions, and internships.
           </p>
         </div>
 
@@ -29,12 +29,12 @@ export function Footer() {
             {SITE.email}
           </a>
           <a
-            href={SITE.instagramUrl}
+            href={SITE.artstationUrl}
             className="block opacity-85 transition-colors hover:text-gold"
             target="_blank"
             rel="noreferrer"
           >
-            {SITE.instagramHandle}
+            {SITE.artstationLabel}
           </a>
           <Link
             href="/store"

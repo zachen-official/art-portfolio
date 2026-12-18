@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Artwork } from "@/data/artworks";
 import { ArtworkPreview } from "@/components/ArtworkPreview";
 
 const PANEL_CLASS =
-  "h-[min(70dvh,36rem)] md:h-[calc(100dvh-8.5rem)]";
+  "h-[min(58dvh,32rem)] md:h-[calc(100dvh-9rem)]";
 
 export function ArtworkMedia({
   artwork,
@@ -17,8 +17,10 @@ export function ArtworkMedia({
   const [open, setOpen] = useState(false);
   const [activeSrc, setActiveSrc] = useState(artwork.image);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slideOpacities, setSlideOpacities] = useState<number[]>([]);
+  const [trackHeight, setTrackHeight] = useState(0);
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
+  const lastDominantRef = useRef(0);
 
   const slides = useMemo(() => {
     if (artwork.gallery?.length) return artwork.gallery;
@@ -27,77 +29,67 @@ export function ArtworkMedia({
 
   const isScrollGallery = expandable && slides.length > 1;
 
+  const updateFadeFromScroll = useCallback(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller || slides.length === 0) return;
+
+    const h = scroller.clientHeight;
+    if (h <= 0) return;
+
+    const raw = scroller.scrollTop / h;
+    const base = Math.min(Math.floor(raw), slides.length - 1);
+    const frac = Math.min(Math.max(raw - base, 0), 1);
+    const next = Math.min(base + 1, slides.length - 1);
+
+    const opacities = slides.map((_, index) => {
+      if (slides.length === 1) return 1;
+      if (index === base) return 1 - frac;
+      if (index === next && next !== base) return frac;
+      return 0;
+    });
+
+    setSlideOpacities(opacities);
+
+    const dominant = frac >= 0.5 ? next : base;
+    if (dominant !== lastDominantRef.current) {
+      lastDominantRef.current = dominant;
+      setActiveIndex(dominant);
+      setActiveSrc(slides[dominant]!);
+    }
+  }, [slides]);
+
   useEffect(() => {
     setActiveSrc(artwork.image);
     setActiveIndex(0);
+    setSlideOpacities(slides.map((_, i) => (i === 0 ? 1 : 0)));
+    lastDominantRef.current = 0;
     scrollerRef.current?.scrollTo({ top: 0 });
   }, [artwork.image, slides]);
 
   useEffect(() => {
-    if (!isScrollGallery) return;
-
     const scroller = scrollerRef.current;
-    if (!scroller) return;
+    if (!scroller || !isScrollGallery) return;
 
-    const nodes = sectionRefs.current.filter(Boolean) as HTMLElement[];
-    if (!nodes.length) return;
+    const measure = () => {
+      setTrackHeight(scroller.clientHeight * slides.length);
+      updateFadeFromScroll();
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const index = nodes.indexOf(visible.target as HTMLElement);
-        if (index >= 0) {
-          setActiveIndex(index);
-          setActiveSrc(slides[index]!);
-        }
-      },
-      { root: scroller, threshold: [0.55, 0.7, 0.85] },
-    );
-
-    nodes.forEach((node) => observer.observe(node));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(scroller);
     return () => observer.disconnect();
-  }, [isScrollGallery, slides]);
+  }, [isScrollGallery, slides.length, updateFadeFromScroll]);
 
   useEffect(() => {
     if (!isScrollGallery) return;
-
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
-    const onWheel = (event: WheelEvent) => {
-      const maxScroll = scroller.scrollHeight - scroller.clientHeight;
-      if (maxScroll <= 0) return;
-
-      const rect = scroller.getBoundingClientRect();
-      const pointerInGallery =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
-
-      const galleryDominatesView =
-        rect.top <= window.innerHeight * 0.25 && rect.bottom >= window.innerHeight * 0.45;
-
-      if (!pointerInGallery && !galleryDominatesView) return;
-
-      const atTop = scroller.scrollTop <= 1;
-      const atBottom = scroller.scrollTop >= maxScroll - 1;
-
-      if (event.deltaY > 0 && !atBottom) {
-        event.preventDefault();
-        scroller.scrollBy({ top: event.deltaY });
-      } else if (event.deltaY < 0 && !atTop) {
-        event.preventDefault();
-        scroller.scrollBy({ top: event.deltaY });
-      }
-    };
-
-    window.addEventListener("wheel", onWheel, { passive: false });
-    return () => window.removeEventListener("wheel", onWheel);
-  }, [isScrollGallery]);
+    const onScroll = () => updateFadeFromScroll();
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+    return () => scroller.removeEventListener("scroll", onScroll);
+  }, [isScrollGallery, updateFadeFromScroll]);
 
   useEffect(() => {
     if (!open) return;
@@ -120,49 +112,66 @@ export function ArtworkMedia({
         <div className="relative">
           <div
             ref={scrollerRef}
-            className={`artwork-scroller ${PANEL_CLASS} w-full snap-y snap-mandatory overflow-y-auto overscroll-y-contain scroll-smooth border border-gold/15 bg-mist/20`}
+            className={`artwork-scroller artwork-fade-scroller ${PANEL_CLASS} w-full overflow-y-auto overscroll-y-contain border border-gold/15 bg-mist/20`}
             aria-label={`${artwork.title} — scroll for more views`}
           >
-            {slides.map((src, index) => {
-              const slideArtwork = { ...artwork, image: src };
-              return (
-                <section
-                  key={`${src}-${index}`}
-                  ref={(node) => {
-                    sectionRefs.current[index] = node;
-                  }}
-                  className={`artwork-snap-section ${PANEL_CLASS} flex shrink-0 snap-start snap-always items-center justify-center`}
-                  aria-label={`${artwork.title}, view ${index + 1} of ${slides.length}`}
-                >
-                  <button
-                    type="button"
-                    className="flex h-full w-full cursor-zoom-in items-center justify-center text-left"
-                    onClick={() => {
-                      setActiveSrc(src);
-                      setActiveIndex(index);
-                      setOpen(true);
+            <div className="relative w-full" style={{ height: trackHeight || undefined }}>
+              {slides.map((src, index) => {
+                const slideArtwork = { ...artwork, image: src };
+                const opacity = slideOpacities[index] ?? (index === 0 ? 1 : 0);
+                const isActive = opacity > 0.45;
+
+                return (
+                  <div
+                    key={`${src}-${index}`}
+                    className={`artwork-fade-slide ${PANEL_CLASS} sticky top-0 flex w-full items-center justify-center`}
+                    style={{
+                      opacity,
+                      zIndex: isActive ? 2 : 1,
+                      pointerEvents: isActive ? "auto" : "none",
                     }}
-                    aria-label={`View ${artwork.title}, image ${index + 1} larger`}
+                    aria-hidden={!isActive}
+                    aria-label={`${artwork.title}, view ${index + 1} of ${slides.length}`}
                   >
-                    <ArtworkPreview artwork={slideArtwork} className="max-h-full w-full" />
-                  </button>
-                </section>
-              );
-            })}
+                    <button
+                      type="button"
+                      className="flex h-full w-full cursor-zoom-in items-center justify-center text-left"
+                      onClick={() => {
+                        setActiveSrc(src);
+                        setActiveIndex(index);
+                        setOpen(true);
+                      }}
+                      aria-label={`View ${artwork.title}, image ${index + 1} larger`}
+                    >
+                      <ArtworkPreview artwork={slideArtwork} className="max-h-full w-full" />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           </div>
+
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-paper/80 to-transparent"
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-paper/80"
+            aria-hidden
+          />
 
           {activeIndex < slides.length - 1 ? (
             <p
               className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-[10px] uppercase tracking-[0.2em] text-forest/40"
               aria-hidden
             >
-              ↓ scroll for next view
+              ↓ scroll in this panel
             </p>
           ) : null}
         </div>
 
         <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-forest/45">
-          Scroll to move through views · {activeIndex + 1} / {slides.length} · click to enlarge
+          Scroll images · {activeIndex + 1} / {slides.length} · click to enlarge
         </p>
 
         {open ? (

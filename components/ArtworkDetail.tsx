@@ -11,8 +11,8 @@ export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
   const backHref = `/work?category=${workFilterFromArtworkCategory(artwork.category)}`;
 
   return (
-    <article className="mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-32 md:grid-cols-12 md:gap-10 md:px-10 md:pt-40">
-      <div className="md:col-span-8 md:sticky md:top-32 md:self-start">
+    <article className="mx-auto grid max-w-6xl gap-10 px-6 pb-24 pt-32 md:grid-cols-12 md:items-start md:gap-10 md:px-10 md:pt-40">
+      <div className="order-2 min-h-0 md:order-none md:col-span-8">
         <ArtworkMedia artwork={artwork} expandable />
         {artwork.gallery?.length ? null : (
           <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-forest/45">
@@ -23,7 +23,7 @@ export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
         )}
       </div>
 
-      <aside className="md:col-span-4 md:sticky md:top-32 md:max-h-[calc(100dvh-8rem)] md:self-start md:overflow-y-auto md:pt-4 md:pb-8">
+      <aside className="order-1 md:order-none md:col-span-4 md:sticky md:top-32 md:self-start md:pt-4">
         <p className="text-[11px] uppercase tracking-[0.22em] text-forest/50">
           {artwork.year} · {categoryLabel(artwork.category)}
         </p>

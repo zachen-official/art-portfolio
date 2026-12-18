@@ -3,6 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Artwork } from "@/data/artworks";
 import { ArtworkPreview } from "@/components/ArtworkPreview";
+import {
+  ARTWORK_SCROLL_RANGE,
+  fadeOpacitiesForScroll,
+} from "@/lib/smooth-fade";
 
 const PANEL_CLASS =
   "h-[min(58dvh,32rem)] md:h-[calc(100dvh-9rem)]";
@@ -17,10 +21,11 @@ export function ArtworkMedia({
   const [open, setOpen] = useState(false);
   const [activeSrc, setActiveSrc] = useState(artwork.image);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [slideOpacities, setSlideOpacities] = useState<number[]>([]);
   const [trackHeight, setTrackHeight] = useState(0);
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const lastDominantRef = useRef(0);
+  const frameRef = useRef<number | null>(null);
 
   const slides = useMemo(() => {
     if (artwork.gallery?.length) return artwork.gallery;
@@ -29,67 +34,87 @@ export function ArtworkMedia({
 
   const isScrollGallery = expandable && slides.length > 1;
 
-  const updateFadeFromScroll = useCallback(() => {
+  const applyFadeFrame = useCallback(() => {
+    frameRef.current = null;
     const scroller = scrollerRef.current;
     if (!scroller || slides.length === 0) return;
 
     const h = scroller.clientHeight;
     if (h <= 0) return;
 
-    const raw = scroller.scrollTop / h;
-    const base = Math.min(Math.floor(raw), slides.length - 1);
-    const frac = Math.min(Math.max(raw - base, 0), 1);
-    const next = Math.min(base + 1, slides.length - 1);
+    const opacities = fadeOpacitiesForScroll(
+      scroller.scrollTop,
+      h,
+      slides.length,
+    );
 
-    const opacities = slides.map((_, index) => {
-      if (slides.length === 1) return 1;
-      if (index === base) return 1 - frac;
-      if (index === next && next !== base) return frac;
-      return 0;
+    let topIndex = 0;
+    let topOpacity = 0;
+
+    opacities.forEach((opacity, index) => {
+      const el = slideRefs.current[index];
+      if (el) {
+        el.style.opacity = String(opacity);
+        el.style.zIndex = opacity > 0.02 ? "2" : "1";
+        el.style.pointerEvents = opacity > 0.45 ? "auto" : "none";
+        el.setAttribute("aria-hidden", opacity > 0.45 ? "false" : "true");
+      }
+      if (opacity > topOpacity) {
+        topOpacity = opacity;
+        topIndex = index;
+      }
     });
 
-    setSlideOpacities(opacities);
-
-    const dominant = frac >= 0.5 ? next : base;
-    if (dominant !== lastDominantRef.current) {
-      lastDominantRef.current = dominant;
-      setActiveIndex(dominant);
-      setActiveSrc(slides[dominant]!);
+    if (topIndex !== lastDominantRef.current && topOpacity > 0.4) {
+      lastDominantRef.current = topIndex;
+      setActiveIndex(topIndex);
+      setActiveSrc(slides[topIndex]!);
     }
   }, [slides]);
+
+  const scheduleFadeFrame = useCallback(() => {
+    if (frameRef.current !== null) return;
+    frameRef.current = window.requestAnimationFrame(applyFadeFrame);
+  }, [applyFadeFrame]);
 
   useEffect(() => {
     setActiveSrc(artwork.image);
     setActiveIndex(0);
-    setSlideOpacities(slides.map((_, i) => (i === 0 ? 1 : 0)));
     lastDominantRef.current = 0;
     scrollerRef.current?.scrollTo({ top: 0 });
-  }, [artwork.image, slides]);
+    requestAnimationFrame(() => applyFadeFrame());
+  }, [artwork.image, slides, applyFadeFrame]);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller || !isScrollGallery) return;
 
     const measure = () => {
-      setTrackHeight(scroller.clientHeight * slides.length);
-      updateFadeFromScroll();
+      setTrackHeight(scroller.clientHeight * slides.length * ARTWORK_SCROLL_RANGE);
+      scheduleFadeFrame();
     };
 
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(scroller);
     return () => observer.disconnect();
-  }, [isScrollGallery, slides.length, updateFadeFromScroll]);
+  }, [isScrollGallery, slides.length, scheduleFadeFrame]);
 
   useEffect(() => {
     if (!isScrollGallery) return;
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
-    const onScroll = () => updateFadeFromScroll();
+    const onScroll = () => scheduleFadeFrame();
     scroller.addEventListener("scroll", onScroll, { passive: true });
-    return () => scroller.removeEventListener("scroll", onScroll);
-  }, [isScrollGallery, updateFadeFromScroll]);
+    return () => {
+      scroller.removeEventListener("scroll", onScroll);
+      if (frameRef.current !== null) {
+        window.cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
+      }
+    };
+  }, [isScrollGallery, scheduleFadeFrame]);
 
   useEffect(() => {
     if (!open) return;
@@ -118,19 +143,16 @@ export function ArtworkMedia({
             <div className="relative w-full" style={{ height: trackHeight || undefined }}>
               {slides.map((src, index) => {
                 const slideArtwork = { ...artwork, image: src };
-                const opacity = slideOpacities[index] ?? (index === 0 ? 1 : 0);
-                const isActive = opacity > 0.45;
 
                 return (
                   <div
                     key={`${src}-${index}`}
-                    className={`artwork-fade-slide ${PANEL_CLASS} sticky top-0 flex w-full items-center justify-center`}
-                    style={{
-                      opacity,
-                      zIndex: isActive ? 2 : 1,
-                      pointerEvents: isActive ? "auto" : "none",
+                    ref={(node) => {
+                      slideRefs.current[index] = node;
                     }}
-                    aria-hidden={!isActive}
+                    className={`artwork-fade-slide ${PANEL_CLASS} sticky top-0 flex w-full items-center justify-center`}
+                    style={{ opacity: index === 0 ? 1 : 0 }}
+                    aria-hidden={index !== 0}
                     aria-label={`${artwork.title}, view ${index + 1} of ${slides.length}`}
                   >
                     <button

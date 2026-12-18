@@ -3,7 +3,7 @@ export const SITE = {
   navTitle: "Studio",
   logoSrc: "/brand/logo-nav.png",
   logoAlt: "Kayli studio mark",
-  tagline: "INDEPENDENT ARTIST / DIGITAL & TRADITIONAL",
+  tagline: "MULTIDISCIPLINARY ARTIST / DIGITAL & TRADITIONAL",
   email: "studio@example.com",
   instagramUrl: "https://instagram.com/",
   instagramHandle: "@yourstudio",

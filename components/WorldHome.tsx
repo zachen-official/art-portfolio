@@ -13,7 +13,7 @@ export function WorldHome() {
     <>
       <Hero
         featured={heroPiece}
-        tagline="Independent artist / digital & traditional"
+        tagline="Multidisciplinary artist / digital & traditional"
         title="An exploration of form, light, and imagination."
         lede="Where traditional mediums meet digital creativity and games art — a studio for canvas and storytelling."
       />

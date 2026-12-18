@@ -17,7 +17,7 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE.name} — Independent Artist`,
+    default: `${SITE.name} — Multidisciplinary Artist`,
     template: `%s · ${SITE.name}`,
   },
   description:

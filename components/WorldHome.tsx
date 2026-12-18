@@ -18,24 +18,27 @@ export function WorldHome() {
         lede="Where traditional mediums meet digital creativity and games art — a studio for canvas and storytelling."
       />
 
-      <section id="selected-work" className="bg-cream px-6 py-28 md:px-10">
-        <FadeIn className="mx-auto max-w-6xl">
+      <section
+        id="selected-work"
+        className="border-t border-gold/15 bg-paper px-6 pb-24 pt-12 md:px-10 md:pt-14"
+      >
+        <div className="mx-auto max-w-6xl">
           <h2 className="text-[11px] uppercase tracking-[0.28em] text-forest/50">
             Selected Work
           </h2>
           <p className="mt-4 max-w-2xl font-serif text-3xl leading-snug md:text-4xl">
             Recent paintings, animation, and game art from the studio.
           </p>
-          <div className="mt-16">
+          <div className="mt-10">
             <ArtworkGallery artworks={featured} />
           </div>
           <Link
-            href="/work?category=digital"
-            className="mt-16 inline-block text-[11px] uppercase tracking-[0.22em] text-iris underline decoration-gold underline-offset-8"
+            href="/work"
+            className="mt-12 inline-block text-[11px] uppercase tracking-[0.22em] text-iris underline decoration-gold underline-offset-8"
           >
             View all work
           </Link>
-        </FadeIn>
+        </div>
       </section>
 
       <FadeIn>

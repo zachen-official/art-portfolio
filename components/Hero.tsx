@@ -14,7 +14,7 @@ export function Hero({
   lede: string;
 }) {
   return (
-    <section className="sky-wash px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-40">
+    <section className="sky-wash px-6 pb-8 pt-32 md:px-10 md:pb-10 md:pt-40">
       <div className="mx-auto max-w-6xl">
         <p className="hero-enter text-[11px] uppercase tracking-[0.28em] text-iris">
           {tagline}
@@ -40,7 +40,7 @@ export function Hero({
           </Link>
         </div>
 
-        <p className="mt-16 text-center text-[10px] uppercase tracking-[0.32em] text-forest/45">
+        <p className="mt-8 text-center text-[10px] uppercase tracking-[0.32em] text-forest/45">
           <a href="#selected-work">Scroll to explore</a>
         </p>
       </div>

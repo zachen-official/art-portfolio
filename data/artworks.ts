@@ -24,6 +24,29 @@ export type Artwork = {
 
 export const artworks: Artwork[] = [
   {
+    slug: "eclipsed-by-enchantment",
+    title: "Eclipsed By Enchantment",
+    year: 2025,
+    medium: "3D Character Design",
+    technique: "High-poly spell-witch concept — gown, jewelry, and asset breakdowns",
+    category: "game",
+    collection: "Character Design",
+    orientation: "landscape",
+    status: "available",
+    description:
+      "Verna, a spell witch in Victorian-inspired dress and emerald jewelry. The project traces how past eras echo in the present through detailed modeling, props, and narrative-focused turnarounds.",
+    image: "/artworks/eclipsed-by-enchantment/panel-1.jpg",
+    gallery: [
+      "/artworks/eclipsed-by-enchantment/panel-1.jpg",
+      "/artworks/eclipsed-by-enchantment/panel-2.jpg",
+      "/artworks/eclipsed-by-enchantment/panel-3.jpg",
+      "/artworks/eclipsed-by-enchantment/panel-4.jpg",
+      "/artworks/eclipsed-by-enchantment/panel-5.jpg",
+      "/artworks/eclipsed-by-enchantment/panel-6.jpg",
+    ],
+    featured: true,
+  },
+  {
     slug: "quiet-horizons",
     title: "Quiet Horizons",
     year: 2024,
@@ -112,29 +135,6 @@ export const artworks: Artwork[] = [
     description:
       "Far hills dissolve into weather. The composition invites the eye to travel without arriving, lingering in the space between.",
     image: "/artworks/distant-places.svg",
-    featured: true,
-  },
-  {
-    slug: "eclipsed-by-enchantment",
-    title: "Eclipsed By Enchantment",
-    year: 2025,
-    medium: "3D Character Design",
-    technique: "High-poly spell-witch concept — gown, jewelry, and asset breakdowns",
-    category: "game",
-    collection: "Character Design",
-    orientation: "landscape",
-    status: "available",
-    description:
-      "Verna, a spell witch in Victorian-inspired dress and emerald jewelry. The project traces how past eras echo in the present through detailed modeling, props, and narrative-focused turnarounds.",
-    image: "/artworks/eclipsed-by-enchantment/panel-1.jpg",
-    gallery: [
-      "/artworks/eclipsed-by-enchantment/panel-1.jpg",
-      "/artworks/eclipsed-by-enchantment/panel-2.jpg",
-      "/artworks/eclipsed-by-enchantment/panel-3.jpg",
-      "/artworks/eclipsed-by-enchantment/panel-4.jpg",
-      "/artworks/eclipsed-by-enchantment/panel-5.jpg",
-      "/artworks/eclipsed-by-enchantment/panel-6.jpg",
-    ],
     featured: true,
   },
   {

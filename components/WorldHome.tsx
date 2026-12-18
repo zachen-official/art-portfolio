@@ -7,10 +7,7 @@ import { getFeaturedArtworks } from "@/data/artworks";
 
 export function WorldHome() {
   const featured = getFeaturedArtworks();
-  const heroPiece =
-    featured.find((artwork) => artwork.category === "game") ??
-    featured.find((artwork) => artwork.category === "digital") ??
-    featured[0];
+  const heroPiece = featured[0];
 
   return (
     <>

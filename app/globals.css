@@ -175,3 +175,18 @@ body {
     animation: none;
   }
 }
+
+html.artwork-scroll-snap {
+  scroll-snap-type: y proximity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.artwork-scroll-snap {
+    scroll-snap-type: y mandatory;
+  }
+}
+
+.artwork-snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}

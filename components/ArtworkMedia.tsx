@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Artwork } from "@/data/artworks";
 import { ArtworkPreview } from "@/components/ArtworkPreview";
-import { assetPath } from "@/lib/paths";
+
+function useScrollSnap(enabled: boolean) {
+  useEffect(() => {
+    if (!enabled) return;
+    document.documentElement.classList.add("artwork-scroll-snap");
+    return () => document.documentElement.classList.remove("artwork-scroll-snap");
+  }, [enabled]);
+}
 
 export function ArtworkMedia({
   artwork,
@@ -14,11 +21,45 @@ export function ArtworkMedia({
 }) {
   const [open, setOpen] = useState(false);
   const [activeSrc, setActiveSrc] = useState(artwork.image);
-  const gallery = artwork.gallery?.length ? artwork.gallery : null;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
+
+  const slides = useMemo(() => {
+    if (artwork.gallery?.length) return artwork.gallery;
+    return [artwork.image];
+  }, [artwork.gallery, artwork.image]);
+
+  useScrollSnap(expandable && slides.length > 1);
 
   useEffect(() => {
     setActiveSrc(artwork.image);
-  }, [artwork.image]);
+    setActiveIndex(0);
+  }, [artwork.image, slides]);
+
+  useEffect(() => {
+    if (!expandable || slides.length <= 1) return;
+
+    const nodes = sectionRefs.current.filter(Boolean) as HTMLElement[];
+    if (!nodes.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const index = nodes.indexOf(visible.target as HTMLElement);
+        if (index >= 0) {
+          setActiveIndex(index);
+          setActiveSrc(slides[index]!);
+        }
+      },
+      { root: null, threshold: [0.35, 0.5, 0.65], rootMargin: "-12% 0px -12% 0px" },
+    );
+
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [expandable, slides]);
 
   useEffect(() => {
     if (!open) return;
@@ -33,7 +74,65 @@ export function ArtworkMedia({
     };
   }, [open]);
 
-  const previewArtwork = gallery ? { ...artwork, image: activeSrc } : artwork;
+  const previewArtwork = slides.length > 1 ? { ...artwork, image: activeSrc } : artwork;
+
+  if (expandable && slides.length > 0) {
+    return (
+      <>
+        <div className="artwork-scroll-gallery">
+          {slides.map((src, index) => {
+            const slideArtwork = { ...artwork, image: src };
+            return (
+              <section
+                key={`${src}-${index}`}
+                ref={(node) => {
+                  sectionRefs.current[index] = node;
+                }}
+                className="artwork-snap-section flex min-h-[calc(100dvh-6.5rem)] items-center justify-center py-6 md:min-h-[calc(100dvh-7.5rem)] md:py-10"
+                aria-label={`${artwork.title}, view ${index + 1} of ${slides.length}`}
+              >
+                <button
+                  type="button"
+                  className="block w-full max-w-full cursor-zoom-in text-left"
+                  onClick={() => {
+                    setActiveSrc(src);
+                    setActiveIndex(index);
+                    setOpen(true);
+                  }}
+                  aria-label={`View ${artwork.title}, image ${index + 1} larger`}
+                >
+                  <ArtworkPreview artwork={slideArtwork} />
+                </button>
+              </section>
+            );
+          })}
+        </div>
+
+        {slides.length > 1 ? (
+          <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-forest/45">
+            Scroll to move through views · {activeIndex + 1} / {slides.length} · click to enlarge
+          </p>
+        ) : null}
+
+        {open ? (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-navy/90 p-6"
+            onClick={() => setOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={artwork.title}
+          >
+            <div
+              className="max-h-[92vh] max-w-6xl overflow-auto"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <ArtworkPreview artwork={previewArtwork} className="max-h-[92vh]" />
+            </div>
+          </div>
+        ) : null}
+      </>
+    );
+  }
 
   return (
     <>
@@ -47,28 +146,6 @@ export function ArtworkMedia({
       >
         <ArtworkPreview artwork={previewArtwork} />
       </button>
-
-      {gallery ? (
-        <div className="mt-4 flex flex-wrap gap-3">
-          {gallery.map((src) => {
-            const selected = activeSrc === src;
-            return (
-              <button
-                key={src}
-                type="button"
-                className={`overflow-hidden border transition-opacity ${
-                  selected ? "border-gold opacity-100" : "border-transparent opacity-65 hover:opacity-90"
-                }`}
-                onClick={() => setActiveSrc(src)}
-                aria-label={`Show view ${src}`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={assetPath(src)} alt="" className="h-16 w-24 object-cover" />
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
 
       {open ? (
         <div

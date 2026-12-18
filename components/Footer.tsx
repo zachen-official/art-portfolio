@@ -10,7 +10,12 @@ export function Footer() {
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-12 md:flex-row md:items-start md:justify-between">
         <div>
-          <p className="font-serif text-2xl tracking-[0.12em]">{SITE.name}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath(SITE.logoSrc)}
+            alt={SITE.logoAlt}
+            className="h-10 w-auto brightness-0 invert"
+          />
           <p className="mt-4 max-w-sm text-sm leading-7 opacity-70">
             Inquiries for available works, commissions, and studio visits.
           </p>

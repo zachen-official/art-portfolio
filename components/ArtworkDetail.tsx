@@ -10,19 +10,19 @@ export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
   const backHref = `/work?category=${artwork.category}`;
 
   return (
-    <article className="mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-32 md:grid-cols-12 md:px-10 md:pt-40">
+    <article className="mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-32 md:grid-cols-12 md:gap-10 md:px-10 md:pt-40">
       <div className="md:col-span-8">
         <ArtworkMedia artwork={artwork} expandable />
-        <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-forest/45">
-          {artwork.category === "oil"
-            ? "Original proportions preserved — click to view larger"
-            : artwork.gallery?.length
-              ? "Additional views below — click to view larger"
-              : "Looping preview — click to view larger"}
-        </p>
+        {artwork.gallery?.length ? null : (
+          <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-forest/45">
+            {artwork.category === "oil"
+              ? "Original proportions preserved — click to view larger"
+              : "Click to view larger"}
+          </p>
+        )}
       </div>
 
-      <aside className="md:col-span-4 md:pt-4">
+      <aside className="md:col-span-4 md:sticky md:top-32 md:max-h-[calc(100dvh-8rem)] md:self-start md:overflow-y-auto md:pt-4 md:pb-8">
         <p className="text-[11px] uppercase tracking-[0.22em] text-forest/50">
           {artwork.year} · {categoryLabel(artwork.category)}
         </p>

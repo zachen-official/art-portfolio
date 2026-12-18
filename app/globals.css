@@ -88,6 +88,10 @@ body {
   font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 }
 
+#contact {
+  scroll-margin-top: 5.5rem;
+}
+
 .world-studio,
 .world-game {
   background-color: var(--paper);

@@ -1,18 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
 import { SITE } from "@/data/site";
 import { assetPath } from "@/lib/paths";
+import { scrollToContact } from "@/lib/scroll";
+
+type NavLink = { href: string; label: string; contact?: boolean };
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const links = [
+  const links: NavLink[] = [
     { href: "/work", label: "Work" },
     { href: "/about", label: "About" },
-    { href: "#contact", label: "Contact" },
+    { href: "#contact", label: "Contact", contact: true },
     { href: "/store", label: "Store" },
   ];
 
@@ -29,6 +32,29 @@ export function Navigation() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  function onContactClick(event: MouseEvent) {
+    event.preventDefault();
+    setOpen(false);
+    document.body.style.overflow = "";
+    scrollToContact();
+  }
+
+  function renderNavItem(link: NavLink, className: string) {
+    if (link.contact) {
+      return (
+        <a href="#contact" className={className} onClick={onContactClick}>
+          {link.label}
+        </a>
+      );
+    }
+
+    return (
+      <Link href={link.href} className={className} onClick={() => setOpen(false)}>
+        {link.label}
+      </Link>
+    );
+  }
 
   return (
     <header
@@ -58,12 +84,10 @@ export function Navigation() {
         <ul className="hidden items-center gap-8 text-[11px] uppercase tracking-[0.22em] md:flex">
           {links.map((link) => (
             <li key={link.href}>
-              <Link
-                href={link.href}
-                className="text-forest/80 transition-colors duration-300 hover:text-forest"
-              >
-                {link.label}
-              </Link>
+              {renderNavItem(
+                link,
+                "text-forest/80 transition-colors duration-300 hover:text-forest",
+              )}
             </li>
           ))}
         </ul>
@@ -87,9 +111,7 @@ export function Navigation() {
         <ul className="flex flex-col gap-6 px-6 py-8 text-[12px] uppercase tracking-[0.22em]">
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} onClick={() => setOpen(false)}>
-                {link.label}
-              </Link>
+              {renderNavItem(link, "block text-forest transition-colors hover:text-iris")}
             </li>
           ))}
         </ul>

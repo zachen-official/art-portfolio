@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/data/site";
 import { assetPath } from "@/lib/paths";
+import { scrollToContact } from "@/lib/scroll";
 
 export function Footer() {
   return (
@@ -47,7 +48,16 @@ export function Footer() {
         <nav className="flex flex-col gap-3 text-[11px] uppercase tracking-[0.2em] opacity-70">
           <Link href="/work">Work</Link>
           <Link href="/about">About</Link>
-          <Link href="#contact">Contact</Link>
+          <a
+            href="#contact"
+            className="transition-colors hover:text-iris"
+            onClick={(event) => {
+              event.preventDefault();
+              scrollToContact();
+            }}
+          >
+            Contact
+          </a>
           <Link href="/store">Store</Link>
         </nav>
       </div>

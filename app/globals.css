@@ -176,13 +176,15 @@ body {
   }
 }
 
-html.artwork-scroll-snap {
-  scroll-snap-type: y proximity;
+.artwork-scroller {
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html.artwork-scroll-snap {
-    scroll-snap-type: y mandatory;
+@media (prefers-reduced-motion: reduce) {
+  .artwork-scroller {
+    scroll-snap-type: none;
   }
 }
 

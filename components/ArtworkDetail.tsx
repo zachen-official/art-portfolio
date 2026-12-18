@@ -11,7 +11,7 @@ export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
 
   return (
     <article className="mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-32 md:grid-cols-12 md:gap-10 md:px-10 md:pt-40">
-      <div className="md:col-span-8">
+      <div className="md:col-span-8 md:sticky md:top-32 md:self-start">
         <ArtworkMedia artwork={artwork} expandable />
         {artwork.gallery?.length ? null : (
           <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-forest/45">

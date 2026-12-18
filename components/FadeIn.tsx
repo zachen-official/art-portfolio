@@ -29,7 +29,7 @@ export function FadeIn({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px 0px 0px" },
+      { threshold: 0.06, rootMargin: "0px 0px 12% 0px" },
     );
 
     observer.observe(node);
@@ -39,8 +39,8 @@ export function FadeIn({
   return (
     <div
       ref={ref}
-      className={`motion-cloud transition-[opacity,transform] duration-1000 ease-out ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+      className={`motion-cloud transition-[opacity,transform] duration-700 ease-out ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       } ${className}`}
     >
       {children}

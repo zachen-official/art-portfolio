@@ -22,7 +22,7 @@ export function WorldHome() {
         id="selected-work"
         className="border-t border-gold/15 bg-paper px-6 pb-24 pt-12 md:px-10 md:pt-14"
       >
-        <div className="mx-auto max-w-6xl">
+        <FadeIn className="mx-auto max-w-6xl">
           <h2 className="text-[11px] uppercase tracking-[0.28em] text-forest/50">
             Selected Work
           </h2>
@@ -38,7 +38,7 @@ export function WorldHome() {
           >
             View all work
           </Link>
-        </div>
+        </FadeIn>
       </section>
 
       <FadeIn>

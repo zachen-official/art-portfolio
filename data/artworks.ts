@@ -61,7 +61,6 @@ export const artworks: Artwork[] = [
     description:
       "A late afternoon valley held in haze. The work is concerned with the moment land meets sky, when distance becomes a kind of silence.",
     image: "/artworks/quiet-horizons.svg",
-    featured: true,
   },
   {
     slug: "demon-baker-sculpt",
@@ -133,7 +132,6 @@ export const artworks: Artwork[] = [
     description:
       "Far hills dissolve into weather. The composition invites the eye to travel without arriving, lingering in the space between.",
     image: "/artworks/distant-places.svg",
-    featured: true,
   },
   {
     slug: "valley-haze",
@@ -235,8 +233,38 @@ export function getArtwork(slug: string) {
   return artworks.find((artwork) => artwork.slug === slug);
 }
 
+/** Matches featured order on kaylichen.artstation.com */
+export const ARTWORK_DISPLAY_ORDER = [
+  "eclipsed-by-enchantment",
+  "jackalope-process",
+  "demon-baker-sculpt",
+  "midnight-confection",
+  "emerald-gaze",
+  "moonlit-arch",
+  "quiet-horizons",
+  "distant-places",
+  "valley-haze",
+  "evening-field",
+  "drift",
+  "still-current",
+] as const;
+
+export function sortArtworksByDisplayOrder(items: Artwork[]) {
+  return [...items].sort((a, b) => {
+    const aIndex = ARTWORK_DISPLAY_ORDER.indexOf(
+      a.slug as (typeof ARTWORK_DISPLAY_ORDER)[number],
+    );
+    const bIndex = ARTWORK_DISPLAY_ORDER.indexOf(
+      b.slug as (typeof ARTWORK_DISPLAY_ORDER)[number],
+    );
+    const rankA = aIndex === -1 ? ARTWORK_DISPLAY_ORDER.length : aIndex;
+    const rankB = bIndex === -1 ? ARTWORK_DISPLAY_ORDER.length : bIndex;
+    return rankA - rankB;
+  });
+}
+
 export function getFeaturedArtworks() {
-  return artworks.filter((artwork) => artwork.featured);
+  return sortArtworksByDisplayOrder(artworks.filter((artwork) => artwork.featured));
 }
 
 export function getArtworkSlugs() {

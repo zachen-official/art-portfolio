@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function GameRedirect() {
-  redirect("/work?category=game");
+  redirect("/work?category=digital");
 }

@@ -244,7 +244,7 @@ export function getArtworkSlugs() {
 }
 
 export function categoryLabel(category: ArtworkCategory) {
-  if (category === "oil") return "Oil & Canvas";
-  if (category === "game") return "Game Design";
+  if (category === "oil") return "Traditional Mediums";
+  if (category === "game") return "3D Concept Game Art";
   return "Digital & Animation";
 }

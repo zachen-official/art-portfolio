@@ -5,24 +5,14 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Artwork } from "@/data/artworks";
 import { ArtworkGallery } from "@/components/ArtworkGallery";
 import { FilterBar, type WorkFilter } from "@/components/FilterBar";
-
-function parseFilter(value: string | null): WorkFilter {
-  if (value === "digital" || value === "oil" || value === "game") {
-    return value;
-  }
-  return "digital";
-}
-
-function applyFilter(artworks: Artwork[], filter: WorkFilter) {
-  return artworks.filter((item) => item.category === filter);
-}
+import { artworkMatchesFilter, parseWorkFilter } from "@/lib/work-filters";
 
 export function WorkGallery({ artworks }: { artworks: Artwork[] }) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const [filter, setFilter] = useState<WorkFilter>(() =>
-    parseFilter(searchParams.get("category")),
+    parseWorkFilter(searchParams.get("category")),
   );
 
   useEffect(() => {
@@ -30,10 +20,13 @@ export function WorkGallery({ artworks }: { artworks: Artwork[] }) {
       router.replace("/store");
       return;
     }
-    setFilter(parseFilter(searchParams.get("category")));
+    setFilter(parseWorkFilter(searchParams.get("category")));
   }, [searchParams, router]);
 
-  const visible = useMemo(() => applyFilter(artworks, filter), [artworks, filter]);
+  const visible = useMemo(
+    () => artworks.filter((item) => artworkMatchesFilter(item, filter)),
+    [artworks, filter],
+  );
 
   function updateFilter(next: WorkFilter) {
     setFilter(next);

@@ -1,7 +1,8 @@
 export type SiteTheme = "studio" | "game";
 
 export function themeFromCategory(category: string | null | undefined): SiteTheme {
-  return category === "oil" ? "studio" : "game";
+  if (category === "oil" || category === "traditional") return "studio";
+  return "game";
 }
 
 export function applySiteTheme(theme: SiteTheme) {

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { Artwork } from "@/data/artworks";
 import { categoryLabel } from "@/data/artworks";
+import { workFilterFromArtworkCategory } from "@/lib/work-filters";
 import { inquiryMailto, paypalMeUrl } from "@/data/site";
 import { statusLabel } from "@/lib/gallery";
 import { ArtworkMedia } from "@/components/ArtworkMedia";
 
 export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
   const available = artwork.status === "available";
-  const backHref = `/work?category=${artwork.category}`;
+  const backHref = `/work?category=${workFilterFromArtworkCategory(artwork.category)}`;
 
   return (
     <article className="mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-32 md:grid-cols-12 md:gap-10 md:px-10 md:pt-40">

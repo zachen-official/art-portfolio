@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function StudioRedirect() {
-  redirect("/work?category=oil");
+  redirect("/work?category=traditional");
 }

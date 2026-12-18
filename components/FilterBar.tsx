@@ -1,12 +1,8 @@
 "use client";
 
-export type WorkFilter = "digital" | "oil" | "game";
+import { WORK_FILTERS, type WorkFilter } from "@/lib/work-filters";
 
-const FILTERS: { id: WorkFilter; label: string }[] = [
-  { id: "digital", label: "Digital & Animation" },
-  { id: "oil", label: "Oil & Canvas" },
-  { id: "game", label: "Game Design" },
-];
+export type { WorkFilter };
 
 export function FilterBar({
   value,
@@ -17,7 +13,7 @@ export function FilterBar({
 }) {
   return (
     <div className="flex flex-wrap gap-x-8 gap-y-3" role="tablist" aria-label="Artwork filters">
-      {FILTERS.map((filter) => {
+      {WORK_FILTERS.map((filter) => {
         const active = value === filter.id;
         return (
           <button
@@ -26,7 +22,7 @@ export function FilterBar({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(filter.id)}
-            className={`text-[11px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+            className={`text-[11px] uppercase tracking-[0.16em] transition-colors duration-300 md:tracking-[0.18em] ${
               active
                 ? "text-forest underline decoration-gold underline-offset-8"
                 : "text-lilac hover:text-iris"

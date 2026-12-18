@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Artwork } from "@/data/artworks";
 import { ArtworkPreview } from "@/components/ArtworkPreview";
+import { assetPath } from "@/lib/paths";
 
 export function ArtworkMedia({
   artwork,
@@ -12,6 +13,12 @@ export function ArtworkMedia({
   expandable?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [activeSrc, setActiveSrc] = useState(artwork.image);
+  const gallery = artwork.gallery?.length ? artwork.gallery : null;
+
+  useEffect(() => {
+    setActiveSrc(artwork.image);
+  }, [artwork.image]);
 
   useEffect(() => {
     if (!open) return;
@@ -26,6 +33,8 @@ export function ArtworkMedia({
     };
   }, [open]);
 
+  const previewArtwork = gallery ? { ...artwork, image: activeSrc } : artwork;
+
   return (
     <>
       <button
@@ -36,8 +45,30 @@ export function ArtworkMedia({
         }}
         aria-label={expandable ? `View ${artwork.title} larger` : artwork.title}
       >
-        <ArtworkPreview artwork={artwork} />
+        <ArtworkPreview artwork={previewArtwork} />
       </button>
+
+      {gallery ? (
+        <div className="mt-4 flex flex-wrap gap-3">
+          {gallery.map((src) => {
+            const selected = activeSrc === src;
+            return (
+              <button
+                key={src}
+                type="button"
+                className={`overflow-hidden border transition-opacity ${
+                  selected ? "border-gold opacity-100" : "border-transparent opacity-65 hover:opacity-90"
+                }`}
+                onClick={() => setActiveSrc(src)}
+                aria-label={`Show view ${src}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={assetPath(src)} alt="" className="h-16 w-24 object-cover" />
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
       {open ? (
         <div
@@ -51,7 +82,7 @@ export function ArtworkMedia({
             className="max-h-[92vh] max-w-6xl overflow-auto"
             onClick={(event) => event.stopPropagation()}
           >
-            <ArtworkPreview artwork={artwork} className="max-h-[92vh]" />
+            <ArtworkPreview artwork={previewArtwork} className="max-h-[92vh]" />
           </div>
         </div>
       ) : null}

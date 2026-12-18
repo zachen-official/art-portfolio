@@ -16,7 +16,9 @@ export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
         <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-forest/45">
           {artwork.category === "oil"
             ? "Original proportions preserved — click to view larger"
-            : "Looping preview — click to view larger"}
+            : artwork.gallery?.length
+              ? "Additional views below — click to view larger"
+              : "Looping preview — click to view larger"}
         </p>
       </div>
 

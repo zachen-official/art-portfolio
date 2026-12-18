@@ -16,6 +16,8 @@ export type Artwork = {
   price?: string;
   description: string;
   image: string;
+  /** Additional views (process shots, turnarounds, etc.) */
+  gallery?: string[];
   video?: string;
   featured?: boolean;
 };
@@ -39,18 +41,23 @@ export const artworks: Artwork[] = [
     featured: true,
   },
   {
-    slug: "organic-forms",
-    title: "Organic Forms",
-    year: 2025,
-    medium: "Digital / 3D Animation",
-    technique: "Procedural sculpture with looping light study",
+    slug: "demon-baker-sculpt",
+    title: "Demon Baker Sculpt",
+    year: 2026,
+    medium: "Digital Sculpture",
+    technique: "ZBrush character bust — chef-demon concept in progress",
     category: "game",
-    collection: "Motion Studies",
-    orientation: "square",
+    collection: "Midnight Confection",
+    orientation: "landscape",
     status: "available",
     description:
-      "A slow rotation of soft volumes. The animation treats digital mass as something almost botanical—growing, folding, and returning.",
-    image: "/artworks/organic-forms.svg",
+      "Sculptural study for a demonic pastry chef: horns, third eye, and toque built as a game-ready character bust before paint and costume passes.",
+    image: "/artworks/demon-baker-sculpt/view-2.png",
+    gallery: [
+      "/artworks/demon-baker-sculpt/view-1.png",
+      "/artworks/demon-baker-sculpt/view-2.png",
+      "/artworks/demon-baker-sculpt/view-3.png",
+    ],
     featured: true,
   },
   {

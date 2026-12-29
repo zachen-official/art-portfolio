@@ -1,5 +1,6 @@
 import type { Artwork } from "@/data/artworks";
 import { ArtworkCard } from "@/components/ArtworkCard";
+import { ARTWORK_GRID_ROW_CLASS } from "@/lib/gallery";
 
 export function ArtworkGallery({
   artworks,
@@ -9,14 +10,9 @@ export function ArtworkGallery({
   showMeta?: boolean;
 }) {
   return (
-    <div className="grid grid-cols-1 items-end gap-x-8 gap-y-16 md:grid-cols-12">
-      {artworks.map((artwork, index) => (
-        <ArtworkCard
-          key={artwork.slug}
-          artwork={artwork}
-          index={index}
-          showMeta={showMeta}
-        />
+    <div className={ARTWORK_GRID_ROW_CLASS}>
+      {artworks.map((artwork) => (
+        <ArtworkCard key={artwork.slug} artwork={artwork} showMeta={showMeta} />
       ))}
     </div>
   );

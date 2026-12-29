@@ -198,6 +198,20 @@ export const artworks: Artwork[] = [
     image: "/artworks/turkish-cats/painting.jpg",
     featured: true,
   },
+  {
+    slug: "sky",
+    title: "Sky",
+    year: 2026,
+    medium: "Acrylic wash",
+    technique: "Acrylic wash on support",
+    category: "oil",
+    orientation: "landscape",
+    status: "sold",
+    store: true,
+    description: "A completed store piece — thank you to the collector.",
+    image: "/artworks/sky/painting.jpg",
+    featured: true,
+  },
 ];
 
 export function getArtwork(slug: string) {
@@ -210,6 +224,7 @@ export const ARTWORK_DISPLAY_ORDER = [
   "jackalope-process",
   "demon-baker-sculpt",
   "midnight-confection",
+  "sky",
   "turkish-cats",
   "bubble",
   "emerald-gaze",

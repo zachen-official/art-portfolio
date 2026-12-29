@@ -1,20 +1,15 @@
 import type { Artwork } from "@/data/artworks";
 
-export function artworkSpanClass(artwork: Artwork, index: number) {
-  const pattern = index % 6;
+/** Bootstrap 12-column grid: col-12 · col-md-6 · col-lg-4 */
+export const ARTWORK_GRID_ITEM_CLASS = "col-span-12 md:col-span-6 lg:col-span-4";
 
-  if (artwork.orientation === "landscape") {
-    if (pattern === 0) return "md:col-span-12";
-    if (pattern === 3) return "md:col-span-8";
-    return "md:col-span-7";
-  }
+/** Bootstrap row: `row g-4` */
+export const ARTWORK_GRID_ROW_CLASS =
+  "grid grid-cols-12 gap-4 md:gap-4 lg:gap-4";
 
-  if (artwork.orientation === "portrait") {
-    return pattern === 2 ? "md:col-span-5" : "md:col-span-4";
-  }
-
-  return pattern === 1 ? "md:col-span-6" : "md:col-span-5";
-}
+/** Detail layout: `col-lg-8` / `col-lg-4` */
+export const ARTWORK_DETAIL_MEDIA_CLASS = "lg:col-span-8";
+export const ARTWORK_DETAIL_META_CLASS = "lg:col-span-4";
 
 export function statusLabel(status: Artwork["status"]) {
   if (status === "sold") return "Sold";

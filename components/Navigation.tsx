@@ -69,7 +69,7 @@ export function Navigation() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-10">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10 md:py-5">
         <Link
           href="/"
           className="inline-flex items-center"
@@ -78,9 +78,9 @@ export function Navigation() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={assetPath(SITE.logoSrc)}
+            src={assetPath(SITE.logoHeaderSrc)}
             alt={SITE.logoAlt}
-            className="h-[54px] w-auto brightness-0 invert md:h-[60px]"
+            className="h-[64px] w-auto max-w-none object-contain object-left brightness-0 invert md:h-[92px]"
           />
         </Link>
 

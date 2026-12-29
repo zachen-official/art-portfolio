@@ -4,6 +4,7 @@ export const SITE = {
   role: "Artist",
   location: "London, United Kingdom",
   logoSrc: "/brand/logo-nav.png",
+  logoHeaderSrc: "/brand/logo-header.png",
   logoAlt: "Kayli studio mark",
   tagline: "Digital & traditional artist",
   email: "kaylicental@gmail.com",

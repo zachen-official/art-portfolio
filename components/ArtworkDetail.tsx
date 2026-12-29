@@ -3,7 +3,11 @@ import type { Artwork } from "@/data/artworks";
 import { categoryLabel } from "@/data/artworks";
 import { workFilterFromArtworkCategory } from "@/lib/work-filters";
 import { inquiryMailto, paypalMeUrl } from "@/data/site";
-import { statusLabel } from "@/lib/gallery";
+import {
+  ARTWORK_DETAIL_MEDIA_CLASS,
+  ARTWORK_DETAIL_META_CLASS,
+  statusLabel,
+} from "@/lib/gallery";
 import { ArtworkMedia } from "@/components/ArtworkMedia";
 
 export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
@@ -11,8 +15,8 @@ export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
   const backHref = `/work?category=${workFilterFromArtworkCategory(artwork.category)}`;
 
   return (
-    <article className="mx-auto grid max-w-6xl gap-10 px-6 pb-24 pt-32 md:grid-cols-12 md:items-start md:gap-10 md:px-10 md:pt-40">
-      <div className="order-2 min-h-0 md:order-none md:col-span-8">
+    <article className="container artwork-detail mx-auto grid grid-cols-12 gap-4 px-6 pb-24 pt-32 md:items-start md:px-10 md:pt-40 lg:gap-4">
+      <div className={`order-2 min-h-0 md:order-none col-span-12 ${ARTWORK_DETAIL_MEDIA_CLASS}`}>
         <ArtworkMedia artwork={artwork} expandable />
         {artwork.gallery?.length ? null : (
           <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-forest/45">
@@ -23,7 +27,9 @@ export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
         )}
       </div>
 
-      <aside className="order-1 md:order-none md:col-span-4 md:sticky md:top-32 md:self-start md:pt-4">
+      <aside
+        className={`order-1 md:order-none col-span-12 ${ARTWORK_DETAIL_META_CLASS} md:sticky md:top-32 md:self-start md:pt-4`}
+      >
         <p className="text-[11px] uppercase tracking-[0.22em] text-forest/50">
           {artwork.year} · {categoryLabel(artwork.category)}
         </p>

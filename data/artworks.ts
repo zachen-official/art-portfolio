@@ -20,6 +20,8 @@ export type Artwork = {
   gallery?: string[];
   video?: string;
   featured?: boolean;
+  /** Shown on the Store page (available or sold). Portfolio-only pieces omit this. */
+  store?: boolean;
 };
 
 export const artworks: Artwork[] = [
@@ -164,6 +166,20 @@ export const artworks: Artwork[] = [
       "A surface that never quite settles. The animation holds a single, patient rhythm—current without destination.",
     image: "/artworks/still-current.svg",
   },
+  {
+    slug: "bubble",
+    title: "Bubble",
+    year: 2026,
+    medium: "Traditional Medium",
+    technique: "Original painting",
+    category: "oil",
+    orientation: "portrait",
+    status: "sold",
+    store: true,
+    description:
+      "A single completed work from the studio store. Thank you to the collector.",
+    image: "/artworks/bubble/painting.jpg",
+  },
 ];
 
 export function getArtwork(slug: string) {
@@ -180,7 +196,12 @@ export const ARTWORK_DISPLAY_ORDER = [
   "moonlit-arch",
   "drift",
   "still-current",
+  "bubble",
 ] as const;
+
+export function getStoreArtworks() {
+  return sortArtworksByDisplayOrder(artworks.filter((artwork) => artwork.store));
+}
 
 export function sortArtworksByDisplayOrder(items: Artwork[]) {
   return [...items].sort((a, b) => {

@@ -75,7 +75,7 @@ export function Navigation() {
           <img
             src={assetPath(SITE.logoSrc)}
             alt={SITE.logoAlt}
-            className="h-10 w-auto brightness-0 invert md:h-11"
+            className="h-[54px] w-auto brightness-0 invert md:h-[60px]"
           />
         </Link>
 

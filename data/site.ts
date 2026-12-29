@@ -3,7 +3,6 @@ export const SITE = {
   artistName: "Kayli Chen",
   role: "Games Artist",
   location: "London, United Kingdom",
-  navTitle: "Studio",
   logoSrc: "/brand/logo-nav.png",
   logoAlt: "Kayli studio mark",
   tagline: "MULTIDISCIPLINARY ARTIST / DIGITAL & TRADITIONAL",

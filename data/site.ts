@@ -5,7 +5,7 @@ export const SITE = {
   location: "London, United Kingdom",
   logoSrc: "/brand/logo-nav.png",
   logoAlt: "Kayli studio mark",
-  tagline: "MULTIDISCIPLINARY ARTIST / DIGITAL & TRADITIONAL",
+  tagline: "Digital & traditional artist",
   email: "kaylicental@gmail.com",
   artstationUrl: "https://kaylichen.artstation.com",
   artstationLabel: "kaylichen.artstation.com",

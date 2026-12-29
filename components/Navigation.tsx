@@ -19,6 +19,11 @@ export function Navigation() {
     { href: "/store", label: "Store" },
   ];
 
+  const desktopLinkClass =
+    "font-semibold text-forest/90 transition-colors duration-300 hover:text-forest";
+  const mobileLinkClass =
+    "block font-semibold text-forest transition-colors hover:text-iris";
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
@@ -82,10 +87,7 @@ export function Navigation() {
         <ul className="hidden items-center gap-8 text-[11px] uppercase tracking-[0.22em] md:flex">
           {links.map((link) => (
             <li key={link.href}>
-              {renderNavItem(
-                link,
-                "text-forest/80 transition-colors duration-300 hover:text-forest",
-              )}
+              {renderNavItem(link, desktopLinkClass)}
             </li>
           ))}
         </ul>
@@ -109,7 +111,7 @@ export function Navigation() {
         <ul className="flex flex-col gap-6 px-6 py-8 text-[12px] uppercase tracking-[0.22em]">
           {links.map((link) => (
             <li key={link.href}>
-              {renderNavItem(link, "block text-forest transition-colors hover:text-iris")}
+              {renderNavItem(link, mobileLinkClass)}
             </li>
           ))}
         </ul>

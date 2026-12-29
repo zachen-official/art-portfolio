@@ -45,12 +45,16 @@ export function Footer() {
           </Link>
         </div>
 
-        <nav className="flex flex-col gap-3 text-[11px] uppercase tracking-[0.2em] opacity-70">
-          <Link href="/work">Work</Link>
-          <Link href="/about">About</Link>
+        <nav className="flex flex-col gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#efe8d8]/85">
+          <Link href="/work" className="transition-colors hover:text-gold">
+            Work
+          </Link>
+          <Link href="/about" className="transition-colors hover:text-gold">
+            About
+          </Link>
           <a
             href="#contact"
-            className="transition-colors hover:text-iris"
+            className="transition-colors hover:text-gold"
             onClick={(event) => {
               event.preventDefault();
               scrollToContact();
@@ -58,7 +62,9 @@ export function Footer() {
           >
             Contact
           </a>
-          <Link href="/store">Store</Link>
+          <Link href="/store" className="transition-colors hover:text-gold">
+            Store
+          </Link>
         </nav>
       </div>
 

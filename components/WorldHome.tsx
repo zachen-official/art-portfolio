@@ -9,19 +9,17 @@ import { SITE } from "@/data/site";
 export function WorldHome() {
   const featured = getFeaturedArtworks();
   const heroPiece = featured[0];
-  const selectedWork = featured.slice(1);
 
   return (
     <>
       <Hero
         featured={heroPiece}
-        exploreHref={selectedWork.length > 0 ? "#selected-work" : "#about"}
         tagline={SITE.tagline}
         title="An exploration of form, light, and imagination."
         lede="Where traditional mediums meet digital creativity and games art — a studio for canvas and storytelling."
       />
 
-      {selectedWork.length > 0 ? (
+      {featured.length > 0 ? (
         <section
           id="selected-work"
           className="border-t border-gold/15 bg-paper px-6 pb-24 pt-12 md:px-10 md:pt-14"
@@ -34,7 +32,7 @@ export function WorldHome() {
               Recent paintings, animation, and game art from the studio.
             </p>
             <div className="mt-10">
-              <ArtworkGallery artworks={selectedWork} />
+              <ArtworkGallery artworks={featured} />
             </div>
             <Link
               href="/work"

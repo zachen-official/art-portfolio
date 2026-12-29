@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Artwork } from "@/data/artworks";
-import { sortArtworksByDisplayOrder } from "@/data/artworks";
+import { isArtworkListedInGallery, sortArtworksByDisplayOrder } from "@/data/artworks";
 import { ArtworkGallery } from "@/components/ArtworkGallery";
 import { FilterBar, type WorkFilter } from "@/components/FilterBar";
 import { artworkMatchesFilter, parseWorkFilter } from "@/lib/work-filters";
@@ -27,7 +27,10 @@ export function WorkGallery({ artworks }: { artworks: Artwork[] }) {
   const visible = useMemo(
     () =>
       sortArtworksByDisplayOrder(
-        artworks.filter((item) => artworkMatchesFilter(item, filter)),
+        artworks.filter(
+          (item) =>
+            isArtworkListedInGallery(item) && artworkMatchesFilter(item, filter),
+        ),
       ),
     [artworks, filter],
   );

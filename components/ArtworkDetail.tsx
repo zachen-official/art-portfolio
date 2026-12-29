@@ -45,7 +45,17 @@ export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
           ) : null}
           <div>
             <dt className="text-[11px] uppercase tracking-[0.16em] text-forest/45">Status</dt>
-            <dd className={available ? "" : "text-clay"}>{statusLabel(artwork.status)}</dd>
+            <dd
+              className={
+                available
+                  ? ""
+                  : artwork.status === "sold"
+                    ? "text-[14px] font-bold uppercase tracking-[0.14em] text-white"
+                    : "text-clay"
+              }
+            >
+              {statusLabel(artwork.status)}
+            </dd>
           </div>
           {available && artwork.price ? (
             <div>
@@ -84,7 +94,13 @@ export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
             </p>
           </div>
         ) : (
-          <p className="mt-10 text-[11px] uppercase tracking-[0.2em] text-clay">
+          <p
+            className={
+              artwork.status === "sold"
+                ? "mt-10 text-[14px] font-bold uppercase tracking-[0.16em] text-white"
+                : "mt-10 text-[11px] uppercase tracking-[0.2em] text-clay"
+            }
+          >
             {artwork.status === "sold" ? "This work has been sold." : "This work is in the archive."}
           </p>
         )}

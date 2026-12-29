@@ -70,7 +70,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "emerald-gaze",
-    title: "Emerald Gaze",
+    title: "Emerald Study",
     year: 2025,
     medium: "Digital Painting",
     technique: "Portrait study — golden gown, emerald earring, and restrained warmth",
@@ -139,7 +139,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "moonlit-arch",
-    title: "Moonlit Arch",
+    title: "Poison Ivy Variant Cover (Fan Art)",
     year: 2025,
     medium: "Digital Painting",
     technique: "Fantasy portrait — stone arch, alpine haze, and luminous vine light",
@@ -161,24 +161,42 @@ export const artworks: Artwork[] = [
     category: "digital",
     collection: "Motion Studies",
     orientation: "landscape",
-    status: "available",
+    status: "archived",
     description:
       "A surface that never quite settles. The animation holds a single, patient rhythm—current without destination.",
     image: "/artworks/still-current.svg",
   },
   {
     slug: "bubble",
-    title: "Bubble",
+    title: "Bobbles",
     year: 2026,
-    medium: "Traditional Medium",
-    technique: "Original painting",
+    medium: "Acrylic wash",
+    technique: "Acrylic wash on support",
     category: "oil",
     orientation: "portrait",
     status: "sold",
+    dimensions: "30 × 50 cm",
     store: true,
     description:
       "A single completed work from the studio store. Thank you to the collector.",
     image: "/artworks/bubble/painting.jpg",
+    featured: true,
+  },
+  {
+    slug: "turkish-cats",
+    title: "Turkish Cats",
+    year: 2026,
+    medium: "Acrylic wash",
+    technique: "Acrylic wash on support",
+    category: "oil",
+    orientation: "square",
+    status: "sold",
+    dimensions: "40 × 40 cm",
+    store: true,
+    description:
+      "A completed store piece — thank you to the collector.",
+    image: "/artworks/turkish-cats/painting.jpg",
+    featured: true,
   },
 ];
 
@@ -192,11 +210,12 @@ export const ARTWORK_DISPLAY_ORDER = [
   "jackalope-process",
   "demon-baker-sculpt",
   "midnight-confection",
+  "turkish-cats",
+  "bubble",
   "emerald-gaze",
   "moonlit-arch",
   "drift",
   "still-current",
-  "bubble",
 ] as const;
 
 export function getStoreArtworks() {
@@ -218,7 +237,15 @@ export function sortArtworksByDisplayOrder(items: Artwork[]) {
 }
 
 export function getFeaturedArtworks() {
-  return sortArtworksByDisplayOrder(artworks.filter((artwork) => artwork.featured));
+  return sortArtworksByDisplayOrder(
+    artworks.filter(
+      (artwork) => artwork.featured && artwork.status !== "archived",
+    ),
+  );
+}
+
+export function isArtworkListedInGallery(artwork: Artwork) {
+  return artwork.status !== "archived";
 }
 
 export function getArtworkSlugs() {

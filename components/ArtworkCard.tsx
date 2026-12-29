@@ -39,7 +39,13 @@ export function ArtworkCard({
               ) : null}
             </div>
             {soldOrArchive ? (
-              <span className="shrink-0 text-[11px] uppercase tracking-[0.16em] text-clay">
+              <span
+                className={
+                  artwork.status === "sold"
+                    ? "shrink-0 text-[14px] font-bold uppercase tracking-[0.14em] text-white"
+                    : "shrink-0 text-[11px] uppercase tracking-[0.16em] text-clay"
+                }
+              >
                 {statusLabel(artwork.status)}
               </span>
             ) : null}

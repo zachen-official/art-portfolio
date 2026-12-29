@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Studio Kayli",
   artistName: "Kayli Chen",
-  role: "Games Artist",
+  role: "Artist",
   location: "London, United Kingdom",
   logoSrc: "/brand/logo-nav.png",
   logoAlt: "Kayli studio mark",
@@ -12,9 +12,15 @@ export const SITE = {
   paypalMe: "https://www.paypal.me/YOURHANDLE",
 } as const;
 
-export const SITE_SKILLS = ["Character design"] as const;
+export const SITE_SKILLS = [
+  "Character design",
+  "Acrylic wash",
+  "Watercolor",
+] as const;
 
 export const SITE_SOFTWARE = [
+  "Procreate",
+  "Adobe Photoshop",
   "Maya",
   "ZBrush",
   "Substance 3D Painter",

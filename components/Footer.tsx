@@ -15,7 +15,7 @@ export function Footer() {
           <img
             src={assetPath(SITE.logoSrc)}
             alt={SITE.logoAlt}
-            className="h-10 w-auto brightness-0 invert"
+            className="h-[54px] w-auto brightness-0 invert md:h-[60px]"
           />
           <p className="mt-4 max-w-sm text-sm leading-7 opacity-70">
             {SITE.location}. Inquiries for available work, commissions, and internships.

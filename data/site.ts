@@ -15,7 +15,7 @@ export const SITE = {
 
 export const SITE_SKILLS = [
   "Character design",
-  "Acrylic wash",
+  "Acrylic Gouache",
   "Watercolor",
 ] as const;
 

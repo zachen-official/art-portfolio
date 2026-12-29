@@ -18,7 +18,7 @@ export function WorkGallery({ artworks }: { artworks: Artwork[] }) {
 
   useEffect(() => {
     if (searchParams.get("category") === "store") {
-      router.replace("/store");
+      router.replace("/shop");
       return;
     }
     setFilter(parseWorkFilter(searchParams.get("category")));

@@ -38,10 +38,10 @@ export function Footer() {
             {SITE.artstationLabel}
           </a>
           <Link
-            href="/store"
+            href="/shop"
             className="block text-gold transition-colors hover:text-iris"
           >
-            Store
+            Shop
           </Link>
         </div>
 
@@ -62,8 +62,8 @@ export function Footer() {
           >
             Contact
           </a>
-          <Link href="/store" className="transition-colors hover:text-gold">
-            Store
+          <Link href="/shop" className="transition-colors hover:text-gold">
+            Shop
           </Link>
         </nav>
       </div>

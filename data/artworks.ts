@@ -20,8 +20,10 @@ export type Artwork = {
   gallery?: string[];
   video?: string;
   featured?: boolean;
-  /** Shown on the Store page (available or sold). Portfolio-only pieces omit this. */
+  /** Shown on the Shop page (available or sold). Portfolio-only pieces omit this. */
   store?: boolean;
+  /** White mat around the painting image (gallery + detail). */
+  matted?: boolean;
 };
 
 export const artworks: Artwork[] = [
@@ -170,8 +172,8 @@ export const artworks: Artwork[] = [
     slug: "bubble",
     title: "Bobbles",
     year: 2026,
-    medium: "Acrylic wash",
-    technique: "Acrylic wash on support",
+    medium: "Acrylic Gouache",
+    technique: "Acrylic gouache on support",
     category: "oil",
     orientation: "portrait",
     status: "sold",
@@ -186,8 +188,8 @@ export const artworks: Artwork[] = [
     slug: "turkish-cats",
     title: "Turkish Cats",
     year: 2026,
-    medium: "Acrylic wash",
-    technique: "Acrylic wash on support",
+    medium: "Acrylic Gouache",
+    technique: "Acrylic gouache on support",
     category: "oil",
     orientation: "square",
     status: "sold",
@@ -196,20 +198,22 @@ export const artworks: Artwork[] = [
     description:
       "A completed store piece — thank you to the collector.",
     image: "/artworks/turkish-cats/painting.jpg",
+    matted: true,
     featured: true,
   },
   {
     slug: "sky",
     title: "Sky",
     year: 2026,
-    medium: "Acrylic wash",
-    technique: "Acrylic wash on support",
+    medium: "Acrylic Gouache",
+    technique: "Acrylic gouache on support",
     category: "oil",
     orientation: "landscape",
     status: "sold",
     store: true,
     description: "A completed store piece — thank you to the collector.",
     image: "/artworks/sky/painting.jpg",
+    matted: true,
     featured: true,
   },
 ];

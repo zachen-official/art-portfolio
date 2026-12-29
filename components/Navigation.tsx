@@ -16,7 +16,7 @@ export function Navigation() {
     { href: "/work", label: "Work" },
     { href: "/about", label: "About" },
     { href: "#contact", label: "Contact", contact: true },
-    { href: "/store", label: "Store" },
+    { href: "/shop", label: "Shop" },
   ];
 
   const desktopLinkClass =

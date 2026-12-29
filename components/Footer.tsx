@@ -45,7 +45,7 @@ export function Footer() {
           </Link>
         </div>
 
-        <nav className="flex flex-col gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#efe8d8]/85">
+        <nav className="flex flex-col gap-3 text-[14px] font-semibold uppercase tracking-[0.18em] text-[#efe8d8]/85">
           <Link href="/work" className="transition-colors hover:text-gold">
             Work
           </Link>

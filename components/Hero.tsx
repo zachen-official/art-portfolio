@@ -18,7 +18,7 @@ export function Hero({
   return (
     <section className="sky-wash px-6 pb-8 pt-32 md:px-10 md:pb-10 md:pt-40">
       <div className="mx-auto max-w-6xl">
-        <p className="hero-enter text-[12px] font-bold uppercase tracking-[0.24em] text-iris">
+        <p className="hero-enter text-[14px] font-bold uppercase tracking-[0.22em] text-iris">
           {tagline}
         </p>
         <h1 className="hero-enter-delay mt-6 max-w-4xl font-serif text-4xl leading-[1.15] tracking-tight text-forest md:text-6xl lg:text-7xl">

@@ -84,7 +84,7 @@ export function Navigation() {
           />
         </Link>
 
-        <ul className="hidden items-center gap-8 text-[11px] uppercase tracking-[0.22em] md:flex">
+        <ul className="hidden items-center gap-8 text-[14px] uppercase tracking-[0.2em] md:flex">
           {links.map((link) => (
             <li key={link.href}>
               {renderNavItem(link, desktopLinkClass)}
@@ -108,7 +108,7 @@ export function Navigation() {
           open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <ul className="flex flex-col gap-6 px-6 py-8 text-[12px] uppercase tracking-[0.22em]">
+        <ul className="flex flex-col gap-6 px-6 py-8 text-[14px] uppercase tracking-[0.2em]">
           {links.map((link) => (
             <li key={link.href}>
               {renderNavItem(link, mobileLinkClass)}

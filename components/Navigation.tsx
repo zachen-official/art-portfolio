@@ -80,7 +80,7 @@ export function Navigation() {
           <img
             src={assetPath(SITE.logoHeaderSrc)}
             alt={SITE.logoAlt}
-            className="h-[64px] w-auto max-w-none object-contain object-left brightness-0 invert md:h-[92px]"
+            className="h-[46px] w-auto max-w-none object-contain object-left brightness-0 invert md:h-[68px]"
           />
         </Link>
 

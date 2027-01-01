@@ -33,7 +33,7 @@ export function ArtworkDetail({ artwork }: { artwork: Artwork }) {
         <p className="text-[11px] uppercase tracking-[0.22em] text-forest/50">
           {artwork.year} · {categoryLabel(artwork.category)}
         </p>
-        <h1 className="sd-text-shadow mt-4 font-serif text-4xl leading-tight">{artwork.title}</h1>
+        <h1 className="mt-4 font-serif text-4xl leading-tight">{artwork.title}</h1>
         <dl className="mt-8 space-y-3 text-sm leading-7 text-forest/75">
           <div>
             <dt className="text-[11px] uppercase tracking-[0.16em] text-forest/45">Medium</dt>

@@ -10,19 +10,19 @@ export default function AboutPage() {
   return (
     <section className="sky-wash px-6 pb-24 pt-32 md:px-10 md:pt-40">
       <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-12">
-        <div className="sd-panel p-4 md:col-span-5">
+        <div className="md:col-span-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={assetPath("/artworks/studio-portrait.svg")}
             alt={`Portrait of ${SITE.artistName}`}
-            className="sd-panel-inset w-full"
+            className="w-full"
           />
         </div>
         <div className="md:col-span-6 md:col-start-7">
-          <p className="sd-kicker">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-forest/50">
             {SITE.artistName} · {SITE.role}
           </p>
-          <h1 className="sd-text-shadow mt-4 font-serif text-5xl leading-tight">About me</h1>
+          <h1 className="mt-4 font-serif text-5xl leading-tight">About me</h1>
           <p className="mt-3 text-sm text-forest/60">{SITE.location}</p>
           <div className="mt-8 space-y-6 text-base leading-8 text-forest/75">
             <p>

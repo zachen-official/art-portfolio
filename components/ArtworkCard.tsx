@@ -48,10 +48,10 @@ export function ArtworkCard({
           </div>
           {soldOrArchive ? (
             <span
-              className={`shrink-0 font-serif uppercase tracking-[0.1em] ${
+              className={`shrink-0 ${
                 artwork.status === "sold"
-                  ? "sd-panel-inset px-2 py-1 text-[13px] text-forest"
-                  : "text-[12px] text-clay"
+                  ? "text-[14px] font-bold uppercase tracking-[0.14em] text-white"
+                  : "text-[11px] uppercase tracking-[0.16em] text-clay"
               }`}
             >
               {statusLabel(artwork.status)}

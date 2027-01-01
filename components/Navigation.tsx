@@ -20,9 +20,9 @@ export function Navigation() {
   ];
 
   const desktopLinkClass =
-    "font-semibold text-forest/90 transition-colors duration-300 hover:text-forest";
+    "font-semibold text-forest transition-colors duration-300 hover:text-grove";
   const mobileLinkClass =
-    "block font-semibold text-forest transition-colors hover:text-iris";
+    "block font-semibold text-forest transition-colors hover:text-grove";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -63,9 +63,9 @@ export function Navigation() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,backdrop-filter,border-color] duration-500 ${
+      className={`sd-nav-bar fixed inset-x-0 top-0 z-40 transition-[background-color,backdrop-filter,border-color,box-shadow] duration-500 ${
         scrolled || open
-          ? "border-b border-gold/35 bg-paper/85 backdrop-blur-md"
+          ? "border-b border-wood-dark/40 bg-paper/90 backdrop-blur-sm"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -80,11 +80,11 @@ export function Navigation() {
           <img
             src={assetPath(SITE.logoHeaderSrc)}
             alt={SITE.logoAlt}
-            className="h-[46px] w-auto max-w-none object-contain object-left brightness-0 invert md:h-[68px]"
+            className="h-[46px] w-auto max-w-none object-contain object-left drop-shadow-[2px_2px_0_rgba(62,39,35,0.35)] world-studio:brightness-0 world-studio:invert md:h-[68px]"
           />
         </Link>
 
-        <ul className="hidden items-center gap-8 text-[14px] uppercase tracking-[0.2em] md:flex">
+        <ul className="hidden items-center gap-8 font-serif text-[15px] uppercase tracking-[0.14em] md:flex">
           {links.map((link) => (
             <li key={link.href}>
               {renderNavItem(link, desktopLinkClass)}
@@ -104,7 +104,7 @@ export function Navigation() {
       </nav>
 
       <div
-        className={`overflow-hidden border-t border-gold/20 bg-mist/95 transition-[max-height,opacity] duration-500 md:hidden ${
+        className={`overflow-hidden border-t border-wood-dark/30 bg-cream/95 transition-[max-height,opacity] duration-500 md:hidden ${
           open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >

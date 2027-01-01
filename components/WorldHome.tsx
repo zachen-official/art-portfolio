@@ -25,10 +25,8 @@ export function WorldHome() {
           className="border-t border-gold/15 bg-paper px-6 pb-24 pt-12 md:px-10 md:pt-14"
         >
           <FadeIn className="mx-auto max-w-6xl">
-            <h2 className="text-[11px] uppercase tracking-[0.28em] text-forest/50">
-              Selected Work
-            </h2>
-            <p className="mt-4 max-w-2xl font-serif text-3xl leading-snug md:text-4xl">
+            <h2 className="sd-kicker">Selected Work</h2>
+            <p className="sd-text-shadow mt-4 max-w-2xl font-serif text-3xl leading-snug md:text-4xl">
               Recent paintings, animation, and game art from the studio.
             </p>
             <div className="mt-10">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Figtree, Fraunces } from "next/font/google";
+import { Figtree, Fraunces, Pixelify_Sans, VT323 } from "next/font/google";
 import { SiteChrome, SiteShell } from "@/components/SiteShell";
 import { SITE } from "@/data/site";
 import "./globals.css";
@@ -12,6 +12,17 @@ const figtree = Figtree({
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
+  subsets: ["latin"],
+});
+
+const pixelify = Pixelify_Sans({
+  variable: "--font-pixelify",
+  subsets: ["latin"],
+});
+
+const vt323 = VT323({
+  variable: "--font-vt323",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -32,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${figtree.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${figtree.variable} ${fraunces.variable} ${pixelify.variable} ${vt323.variable} h-full`}
     >
       <body className="world-game min-h-full">
         <Suspense fallback={<SiteChrome>{children}</SiteChrome>}>

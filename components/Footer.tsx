@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="mt-24 border-t border-gold/20 bg-deep px-6 py-20 text-[#efe8d8] md:px-10"
+      className="mt-24 border-t-4 border-clay bg-deep px-6 py-20 text-cream md:px-10"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-12 md:flex-row md:items-start md:justify-between">
         <div>
@@ -15,7 +15,7 @@ export function Footer() {
           <img
             src={assetPath(SITE.logoSrc)}
             alt={SITE.logoAlt}
-            className="h-[54px] w-auto brightness-0 invert md:h-[60px]"
+            className="h-[54px] w-auto drop-shadow-[2px_2px_0_rgba(0,0,0,0.4)] world-studio:brightness-0 world-studio:invert md:h-[60px]"
           />
           <p className="mt-4 max-w-sm text-sm leading-7 opacity-70">
             {SITE.location}. Inquiries for available work, commissions, and internships.
@@ -45,7 +45,7 @@ export function Footer() {
           </Link>
         </div>
 
-        <nav className="flex flex-col gap-3 text-[14px] font-semibold uppercase tracking-[0.18em] text-[#efe8d8]/85">
+        <nav className="flex flex-col gap-3 font-serif text-[15px] font-semibold uppercase tracking-[0.12em] text-cream/90">
           <Link href="/work" className="transition-colors hover:text-gold">
             Work
           </Link>

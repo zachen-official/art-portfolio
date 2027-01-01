@@ -22,10 +22,10 @@ export function FilterBar({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(filter.id)}
-            className={`text-[11px] uppercase tracking-[0.16em] transition-colors duration-300 md:tracking-[0.18em] ${
+            className={`font-serif text-[13px] uppercase tracking-[0.12em] transition-all duration-300 md:text-[14px] ${
               active
-                ? "text-forest underline decoration-gold underline-offset-8"
-                : "text-lilac hover:text-iris"
+                ? "sd-tab-active text-forest"
+                : "text-lilac hover:text-grove"
             }`}
           >
             {filter.label}
